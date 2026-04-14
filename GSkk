@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSK Pakistan | Science for a Healthier Tomorrow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --orange: #F4681A;
+      --orange-dark: #D9530D;
+      --cream: #FEFAF5;
+      --charcoal: #1A1A1A;
+      --gray: #5A5A5A;
+      --shadow-hover: 0 25px 40px rgba(244, 104, 26, 0.15);
+      --transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); scroll-behavior: smooth; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #E6E0D8; }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 20px; }
+
+    /* navbar */
+    .navbar {
+      position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center; padding: 0 6%; height: 80px; z-index: 1000;
+      border-bottom: 2px solid var(--orange);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: var(--charcoal); transition: 0.2s; }
+    .nav-links a:hover { color: var(--orange); }
+    @media (max-width: 850px) { .nav-links { display: none; } .navbar { justify-content: center; } }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 30% 40%, #181818 0%, #0c0c0c 100%);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 120px 5% 90px; position: relative; overflow: hidden;
+    }
+    .orb {
+      position: absolute; background: radial-gradient(circle, rgba(244,104,26,0.2) 0%, transparent 70%);
+      border-radius: 50%; filter: blur(50px); animation: float 12s infinite alternate;
+    }
+    @keyframes float {
+      0% { transform: translate(0,0) scale(1); opacity: 0.5; }
+      100% { transform: translate(40px, -30px) scale(1.2); opacity: 0.8; }
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 1100px; }
+    .hero-badge { background: var(--orange); display: inline-block; padding: 6px 22px; border-radius: 50px; font-weight: 700; font-size: 0.75rem; color: white; margin-bottom: 25px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 9vw, 6rem); font-weight: 900; color: white; }
+    .hero h1 .orange-glow { color: var(--orange); text-shadow: 0 0 8px rgba(244,104,26,0.5); }
+    .hero p { color: rgba(255,255,255,0.8); font-size: 1.2rem; margin: 25px 0; }
+    .scroll-indicator { margin-top: 50px; color: rgba(255,255,255,0.4); font-size: 0.8rem; letter-spacing: 3px; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+    /* sections */
+    .section { padding: 100px 6%; }
+    .container { max-width: 1300px; margin: 0 auto; }
+    .section-tag { display: flex; align-items: center; gap: 12px; font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 20px; }
+    .section-tag::before { content: ''; width: 40px; height: 2px; background: var(--orange); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; margin-bottom: 40px; }
+
+    /* mission */
+    .mv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 35px; margin: 30px 0 60px; }
+    .mv-card { background: white; padding: 44px 36px; border-radius: 32px; box-shadow: 0 20px 35px rgba(0,0,0,0.05); transition: var(--transition); }
+    .mv-card.orange-card { background: var(--orange); color: white; }
+    .mv-card i { font-size: 2.7rem; margin-bottom: 20px; }
+    .mv-card h3 { font-size: 1.8rem; margin-bottom: 16px; }
+
+    /* facilities grid */
+    .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+    .facility-card { background: white; border-radius: 28px; padding: 32px; text-align: center; border-bottom: 5px solid var(--orange); transition: var(--transition); }
+    .facility-card:hover { transform: translateY(-12px); box-shadow: var(--shadow-hover); }
+    .facility-icon { font-size: 3rem; margin-bottom: 18px; color: var(--orange); }
+    .facility-name { font-size: 1.5rem; font-weight: 800; margin: 12px 0 8px; }
+    .facility-stats { background: #FFF1E8; display: inline-block; padding: 6px 16px; border-radius: 40px; font-size: 0.8rem; font-weight: 700; color: var(--orange-dark); margin-top: 12px; }
+
+    /* video */
+    .video-wrapper { background: var(--charcoal); padding: 80px 6%; }
+    .video-frame { position: relative; padding-bottom: 56.25%; border-radius: 32px; overflow: hidden; border: 3px solid var(--orange); }
+    .video-frame iframe { position: absolute; top:0; left:0; width:100%; height:100%; }
+
+    /* product tabs */
+    .product-tabs { display: flex; gap: 10px; background: white; padding: 8px; border-radius: 80px; width: fit-content; margin-bottom: 45px; border: 1px solid #E2DCD5; }
+    .tab-btn { padding: 12px 28px; border: none; background: transparent; font-weight: 700; border-radius: 50px; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: var(--orange); color: white; }
+    .category-content { display: none; animation: fade 0.4s; }
+    .category-content.active { display: block; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .subcat-title { font-size: 1.5rem; font-weight: 700; border-left: 5px solid var(--orange); padding-left: 18px; margin: 35px 0 20px; }
+    .drug-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .drug-item { background: white; padding: 18px; border-radius: 24px; transition: var(--transition); border: 1px solid #F2EBE4; }
+    .drug-item:hover { border-color: var(--orange); transform: translateY(-5px); }
+    .drug-icon { font-size: 1.8rem; color: var(--orange); margin-bottom: 10px; }
+    .drug-name { font-weight: 800; }
+
+    /* team */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 35px; margin-top: 45px; }
+    .team-card { background: white; border-radius: 32px; overflow: hidden; text-align: center; transition: var(--transition); }
+    .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+    .team-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+    .team-info { padding: 20px; }
+    .team-name { font-weight: 800; font-size: 1.2rem; }
+    .team-role { color: var(--orange); font-size: 0.8rem; font-weight: 600; margin-top: 6px; }
+    .lead-badge { background: var(--orange); color: white; font-size: 0.7rem; padding: 4px 12px; border-radius: 30px; display: inline-block; margin-top: 10px; }
+
+    footer { background: var(--charcoal); text-align: center; padding: 55px 20px; color: white; border-top: 4px solid var(--orange); }
+    .reveal { opacity: 0; transform: translateY(35px); transition: all 0.7s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) { .mv-grid, .facilities-grid { grid-template-columns: 1fr; } .product-tabs { flex-wrap: wrap; } .section { padding: 70px 5%; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">GSK<span>.pk</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#products">Portfolio</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="hero">
+  <div class="orb" style="width: 400px; height: 400px; top: -100px; left: -120px; animation-duration: 14s;"></div>
+  <div class="orb" style="width: 500px; height: 500px; bottom: -150px; right: -100px; animation-duration: 18s;"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ GSK Pakistan ✦</div>
+    <h1>Science for a <span class="orange-glow">Healthier</span> Nation</h1>
+    <p>120+ trusted medicines | 3 cutting-edge facilities | 9 therapy areas | Vaccines that protect millions</p>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i> DISCOVER MORE <i class="fas fa-chevron-down"></i></div>
+  </div>
+</section>
+
+<section id="mission" class="section">
+  <div class="container">
+    <div class="section-tag">purpose driven</div>
+    <h2 class="section-title">Our <span style="color:var(--orange)">North Star</span></h2>
+    <div class="mv-grid">
+      <div class="mv-card orange-card reveal"><i class="fas fa-flask"></i><h3>Mission</h3><p>Unite science, technology, and talent to get ahead of disease together — delivering innovative vaccines and essential medicines across Pakistan.</p></div>
+      <div class="mv-card reveal"><i class="fas fa-chart-line"></i><h3>Vision 2030</h3><p>A resilient, healthier Pakistan where quality healthcare is a right. Driving impact through respiratory, anti-infectives, and specialty therapies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="facilities" class="section" style="background: #FFF6F0;">
+  <div class="container">
+    <div class="section-tag">manufacturing excellence</div>
+    <h2 class="section-title">Global‑Scale <span style="color:var(--orange)">Karachi Facilities</span></h2>
+    <div class="facilities-grid">
+      <div class="facility-card reveal"><div class="facility-icon"><i class="fas fa-capsules"></i></div><div class="facility-name">F-268 · Korangi</div><p>Liquids, Tablets, Capsules — ~215M packs/year<br>GMP & ISO 9001:2015 certified</p><div class="facility-stats">⚡ 215M+ packs annually</div></div>
+      <div class="facility-card reveal"><div class="facility-icon"><i class="fas fa-syringe"></i></div><div class="facility-name">West Wharf · Sterile</div><p>Sterile injectables & infusions — ~44M packs/year<br>WHO-GMP, EU Grade A environment</p><div class="facility-stats">💉 44M sterile units</div></div>
+      <div class="facility-card reveal"><div class="facility-icon"><i class="fas fa-hand-holding-heart"></i></div><div class="facility-name">Dermatology Centre</div><p>Topical formulations, creams, ointments — ~174M packs<br>Global supply hub for dermatology</p><div class="facility-stats">🧴 174M+ dermatology packs</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="video-wrapper">
+  <div class="container" style="max-width:1000px;">
+    <div class="section-tag" style="justify-content:center; color:var(--orange);">GSK in action</div>
+    <h3 style="color:white; font-size:2rem; text-align:center; margin-bottom:25px;">Innovation <span style="color:var(--orange)">unfolding</span></h3>
+    <div class="video-frame"><iframe src="https://www.youtube.com/embed/zqwxYjuEtaY?autoplay=0&rel=0" title="GSK Pakistan" frameborder="0" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-tag">therapeutic portfolio</div>
+    <h2 class="section-title">Science for <span style="color:var(--orange)">every need</span></h2>
+    <div class="product-tabs">
+      <button class="tab-btn active" data-tab="general">🧬 General Medicines</button>
+      <button class="tab-btn" data-tab="specialty">⚕️ Specialty Medicines</button>
+      <button class="tab-btn" data-tab="vaccines">💉 Vaccines</button>
+    </div>
+    <div id="general" class="category-content active">
+      <div class="subcat-title">Anti‑infectives & Respiratory</div>
+      <div class="drug-list"><div class="drug-item"><div class="drug-icon"><i class="fas fa-pills"></i></div><div class="drug-name">Amoxil</div><div>Amoxycillin 125-500mg</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-capsules"></i></div><div class="drug-name">Augmentin</div><div>Co-amoxiclav 375/625/1g</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-lungs"></i></div><div class="drug-name">Seretide</div><div>Fluticasone+Salmeterol</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-wind"></i></div><div class="drug-name">Ventolin</div><div>Salbutamol inhaler</div></div></div>
+      <div class="subcat-title">Cardiovascular & Analgesics</div>
+      <div class="drug-list"><div class="drug-item"><div class="drug-icon"><i class="fas fa-heart"></i></div><div class="drug-name">Capoten</div><div>Captopril 25/50mg</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-temperature-high"></i></div><div class="drug-name">Calpol</div><div>Paracetamol</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-bone"></i></div><div class="drug-name">Chewcal</div><div>Calcium + D3</div></div></div>
+    </div>
+    <div id="specialty" class="category-content">
+      <div class="subcat-title">Neurology & Psychiatry</div>
+      <div class="drug-list"><div class="drug-item"><div class="drug-icon"><i class="fas fa-brain"></i></div><div class="drug-name">Keppra</div><div>Levetiracetam</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-smile"></i></div><div class="drug-name">Seroxat</div><div>Paroxetine</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-hand-peace"></i></div><div class="drug-name">Kemadrin</div><div>Procyclidine</div></div></div>
+    </div>
+    <div id="vaccines" class="category-content">
+      <div class="subcat-title">Immunization Portfolio</div>
+      <div class="drug-list"><div class="drug-item"><div class="drug-icon"><i class="fas fa-syringe"></i></div><div class="drug-name">Boostrix</div><div>Tdap booster</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-child"></i></div><div class="drug-name">Havrix Junior</div><div>Hepatitis A</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-baby-carriage"></i></div><div class="drug-name">Rotarix</div><div>Rotavirus oral</div></div><div class="drug-item"><div class="drug-icon"><i class="fas fa-lungs"></i></div><div class="drug-name">Synflorix</div><div>Pneumococcal PCV10</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION - Replace image src with your actual team photos from the document -->
+<section id="team" class="section" style="background: white;">
+  <div class="container">
+    <div class="section-tag">presented by</div>
+    <h2 class="section-title">The Visionaries <span style="color:var(--orange)">Behind GSK Pakistan</span></h2>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img src="https://via.placeholder.com/400x400?text=Zainab+Amin" alt="Zainab Amin">
+        <div class="team-info"><div class="team-name">Zainab Amin</div><div class="team-role">Team Lead · Project Director</div><div class="lead-badge"><i class="fas fa-star"></i> Lead</div></div>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://via.placeholder.com/400x400?text=Adan+Ali+Mir" alt="Adan Ali Mir">
+        <div class="team-info"><div class="team-name">Adan Ali Mir</div><div class="team-role">Pharma Strategy</div></div>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://via.placeholder.com/400x400?text=Nabgha+Imran" alt="Nabgha Imran">
+        <div class="team-info"><div class="team-name">Nabgha Imran</div><div class="team-role">Market Intelligence</div></div>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://via.placeholder.com/400x400?text=Samia+Irfan" alt="Samia Irfan">
+        <div class="team-info"><div class="team-name">Samia Irfan</div><div class="team-role">Product Portfolio</div></div>
+      </div>
+      <div class="team-card reveal">
+        <img src="https://via.placeholder.com/400x400?text=Moeeza" alt="Moeeza">
+        <div class="team-info"><div class="team-name">Moeeza</div><div class="team-role">Regulatory Affairs</div></div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 45px; font-weight:600; background:#FFE4D4; padding:12px 25px; border-radius: 50px; width:fit-content; margin-left:auto; margin-right:auto;">✨ Group no.2 · GSK Pakistan Marketing Project ✨</div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="color:white; font-size:2rem;">GSK<span style="color:var(--orange)">.pk</span></div>
+  <p>Uniting science, technology & talent to get ahead of disease together</p>
+  <div class="footer-group">📍 Karachi | Jamshoro | Lahore · © 2025 GSK Pakistan</div>
+</footer>
+
+<script>
+  const revealItems = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+  }, { threshold: 0.15 });
+  revealItems.forEach(el => observer.observe(el));
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = { general: document.getElementById('general'), specialty: document.getElementById('specialty'), vaccines: document.getElementById('vaccines') };
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.values(contents).forEach(c => c.classList.remove('active'));
+      if (contents[tabId]) contents[tabId].classList.add('active');
+    });
+  });
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
